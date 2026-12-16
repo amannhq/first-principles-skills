@@ -47,7 +47,7 @@ Pick the skill that fits the shape of the problem. If two fit, pick the one for 
 |---|---|---|
 | A bug or failure that keeps happening, or a fix that didn't hold | `debug-from-first-principles` | Ask why until you reach a cause you can change; make each answer a checked fact |
 | A request or ticket that names its solution ("add a cache", "move to Kafka") | `find-the-real-goal` | Restate the goal with no solution in it, then list other ways to reach it |
-| An open problem or decision with no plan yet | `think-from-first-principles` | List every belief, cross out the unchecked ones, build three options from what's left |
+| An open problem or decision with no plan yet | `first-principles-thinking` | List every belief, cross out the unchecked ones, build three options from what's left |
 | A plan, spec, RFC, estimate or design doc to check | `assumption-audit` | Tag each belief fact or assumption; run the load-bearing ones through the five questions |
 | Something slow or expensive (build, latency, bill, bundle) | `break-into-parts` | Split it into parts with real numbers; find the biggest part and what it is really made of |
 | Too much effort for what it delivers (process, PR, MVP, pipeline) | `scope-to-minimum` | Find the smallest version that does the job; make everything beyond it justify itself |
@@ -61,7 +61,7 @@ If the chosen skill isn't installed, apply its core move from the table yourself
 
 ### Common chains
 
-- **New feature request:** find-the-real-goal → think-from-first-principles → riskiest-assumption-test
+- **New feature request:** find-the-real-goal → first-principles-thinking → riskiest-assumption-test
 - **Recurring incident:** debug-from-first-principles → inherited-limits-check (if the cause is an old rule) → explain-it-simply (for the postmortem)
 - **Cost or speed problem:** break-into-parts → scope-to-minimum → riskiest-assumption-test
 - **Redesign:** find-the-real-goal → clean-slate-design → assumption-audit → riskiest-assumption-test

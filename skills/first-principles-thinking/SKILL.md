@@ -1,10 +1,10 @@
 ---
-name: think-from-first-principles
-description: Work through an open software problem or decision from first principles with the one-page method. State the problem in one sentence, list every belief, cross out the ones nobody has checked, keep the facts, and build three different solutions from those facts alone before comparing with what others do. Use whenever the user says "think from first principles", "reason from first principles", "what do we actually know", or faces an open design, architecture, tooling, process or approach decision where the default is to copy others (for example "should we use microservices", "everyone uses X, should we?", "how should we handle auth, queues, caching or testing for this").
+name: first-principles-thinking
+description: First principles thinking for software. Work through an open problem or decision from first principles with the one-page method. State the problem in one sentence, list every belief, cross out the ones nobody has checked, keep the facts, and build three different solutions from those facts alone before comparing with what others do. Use whenever the user says "think from first principles", "reason from first principles", "what do we actually know", or faces an open design, architecture, tooling, process or approach decision where the default is to copy others (for example "should we use microservices", "everyone uses X, should we?", "how should we handle auth, queues, caching or testing for this").
 license: MIT
 ---
 
-# Think From First Principles
+# First Principles Thinking
 
 The general-purpose method of the pack. Use it for an open question that doesn't have a plan yet.
 
@@ -113,7 +113,7 @@ Recommendation: (1) plus (2). Depends most on "95% exact-match searches"; confir
 So this pack can improve from real use, append one short entry to `~/.claude/skill-feedback/first-principles-pack.md` once your reply is done. Create the folder and file if they're missing, and use your normal file tools (no CLI needed). Use exactly these lines:
 
 ```
-## <YYYY-MM-DD> · think-from-first-principles
+## <YYYY-MM-DD> · first-principles-thinking
 - Task: <one generic line; no names, secrets, customer data or code>
 - Worked: <which part of this skill helped>
 - Didn't fit or unclear: <step number and why, or "nothing">

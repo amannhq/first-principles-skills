@@ -82,7 +82,7 @@ Options: (1) a Redis cache: new infrastructure and invalidation bugs; (2) add th
 Recommendation: (2) then (3). Revisit Redis only if p95 is still above 300 ms.
 
 ## Hand-offs
-- Once the goal is clear and the problem is open → `think-from-first-principles`.
+- Once the goal is clear and the problem is open → `first-principles-thinking`.
 - Redesigning a system around the goal → `clean-slate-design`.
 - Picking an option that's costly to undo → `riskiest-assumption-test`.
 

@@ -6,6 +6,7 @@ Thirteen agent skills that turn *How to Use First Principles Thinking to Solve A
 
 They follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and the many other agents that read `SKILL.md`.
 
+- [See it work](#see-it-work)
 - [Install](#install)
 - [How to use the skills](#how-to-use-the-skills)
 - [Which skill for which problem](#which-skill-for-which-problem)
@@ -15,6 +16,31 @@ They follow the open [Agent Skills](https://agentskills.io) format, so they work
 - [Layout](#layout)
 - [Tests](#tests)
 - [Credits and license](#credits-and-license)
+
+---
+
+## See it work
+
+**You:** "`test_order_total_with_discount` fails about 1 in 20 CI runs. Everyone calls it flaky and we added `@pytest.mark.flaky(reruns=3)`. It still bites us sometimes. [test code] CI uses Postgres 15, local dev uses SQLite. Find the root cause properly."
+
+**`debug-from-first-principles`** (abridged from a real test run):
+
+> The test is not flaky. It asserts on `orders[1]`, but `Order.objects.filter(customer=CUSTOMER)` has no `ORDER BY` and `Order` has no `Meta.ordering`, so the row order is undefined. SQLite happens to return rowid order, which is why it never fails locally. Postgres usually returns insertion order but not always, so about 1 in 20 runs `orders[1].total` is 20, not 18.
+>
+> | Belief | Status |
+> |---|---|
+> | The test is flaky | assumption: a label, not a cause |
+> | The query has no `order_by` | fact (read) |
+> | The test expects the discounted order at index 1 | fact (read) |
+> | Rerunning fixes an order-dependent failure | refuted by your own report |
+>
+> **Root (changeable):** the test relies on an order the database never promised, and the local DB hides that.
+>
+> **Fix:** select the order by meaning (`Order.objects.get(customer=CUSTOMER, discount="SAVE10")`), remove the rerun marker, and grep for other `[n]`, `.first()` and `.last()` reads without ordering.
+>
+> **Checks for you, cheapest first:** look at the CI failure value. `assert 20 == 18` confirms the order flip; any other number means the chain is wrong.
+
+Without the skill, the same model also found the missing `ORDER BY`. What it didn't do was keep what it read in the code apart from what you reported and what it assumed, which is the step that stops a wrong "fact" from steering the fix. In the latest test run (3 cases, one run each, so a smoke test rather than a benchmark), answers with the skills passed 91% of checks, against 63% without.
 
 ---
 
@@ -133,7 +159,7 @@ Bigger problems usually need two or three skills in a row. The common chains:
 
 | Situation | Chain |
 |---|---|
-| New feature request | `find-the-real-goal` → `think-from-first-principles` → `riskiest-assumption-test` |
+| New feature request | `find-the-real-goal` → `first-principles-thinking` → `riskiest-assumption-test` |
 | Recurring incident | `debug-from-first-principles` → `inherited-limits-check` → `explain-it-simply` (postmortem) |
 | Cost or speed problem | `break-into-parts` → `scope-to-minimum` → `riskiest-assumption-test` |
 | Redesign | `find-the-real-goal` → `clean-slate-design` → `assumption-audit` → `riskiest-assumption-test` |
@@ -148,7 +174,7 @@ Each skill ends by naming the next one, so you can just say "go on".
 |---|---|---|---|
 | `when-to-dig` | You're not sure if a problem deserves deep thinking | "Should we think about this from first principles or just do it?" | When not to use it, Copying vs. reasoning |
 | `debug-from-first-principles` | A bug keeps coming back, or a fix didn't hold | "We raised the timeout twice and it still fails on Mondays." | Facts vs. assumptions, Ask why, Test before you trust, What a first principle is |
-| `think-from-first-principles` | An open decision with no plan yet | "Everyone uses Elasticsearch for search. Should we?" | Copying vs. reasoning, What a first principle is, Facts vs. assumptions, Rebuild from the ground up, One-page method |
+| `first-principles-thinking` | An open decision with no plan yet | "Everyone uses Elasticsearch for search. Should we?" | Copying vs. reasoning, What a first principle is, Facts vs. assumptions, Rebuild from the ground up, One-page method |
 | `assumption-audit` | You have a plan, spec, RFC or estimate to check | "Check the assumptions in this proposal before I present it." | Facts vs. assumptions, Five questions, Why it feels awkward |
 | `find-the-real-goal` | A ticket names its solution | "Build an admin panel so ops can refund orders." | Find the real goal |
 | `scope-to-minimum` | Something takes too much time or money for what it delivers | "CI takes 38 minutes. Do we need all of this?" | Compare to the minimum |
@@ -162,19 +188,19 @@ Each skill ends by naming the next one, so you can just say "go on".
 
 ### What each skill carries from the source
 
-The pack ships no raw pages. Instead, each skill has a **From the source** section holding everything it needs: its rules word for word, the idea behind them, the source's own example and diagram, and how they map to software. The two worked cases (fitness and the career course) live in `think-from-first-principles`, with the fitness case also in `scope-to-minimum` and the course in `find-the-real-goal`. All 14 rules are carried by at least one skill:
+The pack ships no raw pages. Instead, each skill has a **From the source** section holding everything it needs: its rules word for word, the idea behind them, the source's own example and diagram, and how they map to software. The two worked cases (fitness and the career course) live in `first-principles-thinking`, with the fitness case also in `scope-to-minimum` and the course in `find-the-real-goal`. All 14 rules are carried by at least one skill:
 
 | # | Rule | Carried by |
 |---|---|---|
-| 1 | Copying vs. reasoning | `first-principles-review`, `think-from-first-principles`, `when-to-dig` |
-| 2 | What a first principle is | `clean-slate-design`, `debug-from-first-principles`, `think-from-first-principles` |
-| 3 | Facts vs. assumptions | `assumption-audit`, `debug-from-first-principles`, `first-principles-review`, `think-from-first-principles` |
+| 1 | Copying vs. reasoning | `first-principles-review`, `first-principles-thinking`, `when-to-dig` |
+| 2 | What a first principle is | `clean-slate-design`, `debug-from-first-principles`, `first-principles-thinking` |
+| 3 | Facts vs. assumptions | `assumption-audit`, `debug-from-first-principles`, `first-principles-review`, `first-principles-thinking` |
 | 4 | Ask why | `debug-from-first-principles` |
 | 5 | Break it into parts | `break-into-parts` |
 | 6 | Find the real goal | `clean-slate-design`, `find-the-real-goal` |
 | 7 | Real vs. inherited limits | `first-principles-review`, `inherited-limits-check` |
 | 8 | Compare to the minimum | `first-principles-review`, `scope-to-minimum` |
-| 9 | Rebuild from the ground up | `clean-slate-design`, `think-from-first-principles` |
+| 9 | Rebuild from the ground up | `clean-slate-design`, `first-principles-thinking` |
 | 10 | Explain it simply | `explain-it-simply`, `first-principles-review` |
 | 11 | Test before you trust | `debug-from-first-principles`, `riskiest-assumption-test` |
 | 12 | When not to use it | `when-to-dig` |
@@ -267,7 +293,7 @@ first-principles-skills/
 ├── .cursor-plugin/plugin.json     Cursor plugin manifest
 ├── .agents/plugins/marketplace.json   Codex marketplace
 ├── gemini-extension.json          Gemini CLI extension
-├── assets/logo.svg                 logo for plugin listings
+├── assets/                        logo.svg for plugin listings, social-preview.png for shared links
 ├── skills.sh.json                 groups the skills on the skills.sh page
 ├── shared/
 │   └── facts-in-software.md       the four statuses, and what "checked it yourself" means in code

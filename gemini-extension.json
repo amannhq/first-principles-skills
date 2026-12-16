@@ -1,5 +1,5 @@
 {
   "name": "first-principles-skills",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Thirteen first-principles thinking skills for software work: debugging, design, planning, cost, scope and code review. Each quotes its rules from the source, separates checked facts from assumptions, and logs feedback so the pack can improve."
 }

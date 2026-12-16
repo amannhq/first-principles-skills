@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 · 3.1.0: easier to find
+
+- **Renamed `think-from-first-principles` to `first-principles-thinking`**, so the skill matches the most common search for this method on skills.sh and `gh skill search`. Its description now opens with "First principles thinking for software." Update a copied install by removing the old folder and installing again; plugin installs pick up the new name when they update.
+- Repository topics now cover the searches people use (first-principles-thinking, mental-models, problem-solving, root-cause-analysis, critical-thinking, debugging, decision-making).
+- Listed on skills.sh (grouped into six sections by `skills.sh.json`) and tagged for the Gemini CLI extension gallery.
+
 ## 2026-12-16 · 3.0.0: public release
 
 - Published at github.com/amannhq/first-principles-skills under the MIT License, with credit to the source document. The quoted rules stay the work of its author.
