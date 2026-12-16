@@ -112,7 +112,7 @@ for skill_md in sorted(PACK.glob("skills/*/SKILL.md")):
 # Plugin manifests for each tool must parse and agree on the version.
 import json
 MANIFESTS = ["plugin.json", ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json",
-             ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"]
+             ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "skills.sh.json"]
 versions = {}
 for m in MANIFESTS:
     f = PACK / m

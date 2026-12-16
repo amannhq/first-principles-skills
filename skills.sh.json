@@ -1,0 +1,36 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Decide whether a problem needs first-principles thinking, and which skill to use.",
+      "skills": ["when-to-dig"]
+    },
+    {
+      "title": "Debug",
+      "description": "Find the real cause of a bug, and question limits nobody can explain.",
+      "skills": ["debug-from-first-principles", "inherited-limits-check"]
+    },
+    {
+      "title": "Decide and design",
+      "description": "Open decisions, tickets that name their solution, and redesigns.",
+      "skills": ["think-from-first-principles", "find-the-real-goal", "clean-slate-design"]
+    },
+    {
+      "title": "Cost and scope",
+      "description": "See where time or money goes, and how far it is from the minimum.",
+      "skills": ["break-into-parts", "scope-to-minimum"]
+    },
+    {
+      "title": "Check plans and code",
+      "description": "Separate facts from assumptions, test the riskiest one cheaply, review diffs and docs.",
+      "skills": ["assumption-audit", "riskiest-assumption-test", "first-principles-review", "explain-it-simply"]
+    },
+    {
+      "title": "Improve the pack",
+      "description": "Turn the feedback the skills log into reviewed edits.",
+      "skills": ["improve-first-principles-pack"]
+    }
+  ]
+}

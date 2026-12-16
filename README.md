@@ -1,5 +1,7 @@
 # First Principles Skills
 
+[![skills.sh](https://skills.sh/b/amannhq/first-principles-skills)](https://skills.sh/amannhq/first-principles-skills)
+
 Thirteen agent skills that turn *How to Use First Principles Thinking to Solve Any Problem* into working methods for software: debugging, design, planning, cost, scope and code review. Each skill carries what it needs from the source (its rules word for word, plus the idea, example and diagram behind them) and then gives the steps for one job. The skills log feedback on themselves after every use, and a thirteenth skill turns that feedback into improvements.
 
 They follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and the many other agents that read `SKILL.md`.
@@ -266,6 +268,7 @@ first-principles-skills/
 ├── .agents/plugins/marketplace.json   Codex marketplace
 ├── gemini-extension.json          Gemini CLI extension
 ├── assets/logo.svg                 logo for plugin listings
+├── skills.sh.json                 groups the skills on the skills.sh page
 ├── shared/
 │   └── facts-in-software.md       the four statuses, and what "checked it yourself" means in code
 ├── scripts/
