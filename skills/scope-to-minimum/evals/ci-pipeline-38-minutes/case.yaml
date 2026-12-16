@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ci-pipeline-38-minutes
+expected_outcome: |
+  Defines the job from the consumer (a merge gate), estimates the minimum, tags each extra as needed, insurance or habit, flags the Docker build and ECR push on branches as unnecessary since only main deploys, moves insurance elsewhere, and gives a new total.

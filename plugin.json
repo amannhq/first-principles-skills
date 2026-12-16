@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "first-principles",
+  "version": "3.0.0",
+  "description": "Thirteen first-principles thinking skills for software work: debugging, design, planning, cost, scope and code review. Each quotes its rules from the source, separates checked facts from assumptions, and logs feedback so the pack can improve.",
+  "author": {
+    "name": "amannhq",
+    "url": "https://github.com/amannhq"
+  },
+  "homepage": "https://github.com/amannhq/first-principles-skills",
+  "repository": "https://github.com/amannhq/first-principles-skills",
+  "license": "MIT",
+  "keywords": [
+    "first-principles",
+    "debugging",
+    "root-cause",
+    "assumptions",
+    "architecture",
+    "code-review",
+    "decision-making",
+    "agent-skills"
+  ]
+}

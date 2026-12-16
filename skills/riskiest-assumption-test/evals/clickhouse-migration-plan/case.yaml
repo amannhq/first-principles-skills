@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clickhouse-migration-plan
+expected_outcome: |
+  Names the single most load-bearing belief (our queries get much faster in ClickHouse), sets a numeric pass/fail threshold before testing, designs a test taking days with real data and the real queries, and states the decision rule for both outcomes including an alternative.

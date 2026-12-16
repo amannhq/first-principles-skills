@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cookie-domain-random-logouts
+expected_outcome: |
+  Separates facts from assumptions, flags the TTL change as based on the unchecked belief that sessions expire, follows a why chain to the cookie domain being taken from req.hostname, proposes a reproduction or test as proof, and fixes by setting an explicit shared domain such as .acme.io.

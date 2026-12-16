@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pinned-axios-version
+expected_outcome: |
+  Gives concrete git commands to find who pinned it and why, says to check the original PR or issue and axios's changelog for the upload bug, treats 'no recorded reason' as a possible finding, and proposes testing uploads on the newer version.

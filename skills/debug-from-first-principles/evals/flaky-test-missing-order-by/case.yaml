@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flaky-test-missing-order-by
+expected_outcome: |
+  Rejects 'flaky' as a cause, traces the failure to the query having no ORDER BY so Postgres row order is not guaranteed (while SQLite usually returns insertion order), proposes a way to prove it, fixes the test by ordering or selecting the order explicitly, and removes the rerun workaround.

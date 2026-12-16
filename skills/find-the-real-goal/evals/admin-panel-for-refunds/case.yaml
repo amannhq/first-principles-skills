@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: admin-panel-for-refunds
+expected_outcome: |
+  Finds the goal (ops can refund correctly without an engineer), lists cheaper options such as Stripe's dashboard, an existing internal tool or a guarded script, compares cost and reversibility, and recommends.

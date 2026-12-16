@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: batch-size-from-old-mysql
+expected_outcome: |
+  States the original reason with the commit and date, notes the MySQL reason no longer applies after the move to Postgres, but checks whether Postgres has its own version of the limit (replica lag, locks, WAL) with a staging test before raising, and recommends documenting the new value's reason.

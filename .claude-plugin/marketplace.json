@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "first-principles-skills",
+  "owner": {
+    "name": "amannhq",
+    "url": "https://github.com/amannhq"
+  },
+  "description": "First-principles thinking skills for software work.",
+  "plugins": [
+    {
+      "name": "first-principles",
+      "source": "./",
+      "description": "Thirteen first-principles thinking skills for software work: debugging, design, planning, cost, scope and code review. Each quotes its rules from the source, separates checked facts from assumptions, and logs feedback so the pack can improve.",
+      "category": "productivity",
+      "tags": [
+        "first-principles",
+        "debugging",
+        "root-cause",
+        "assumptions",
+        "architecture",
+        "code-review",
+        "decision-making",
+        "agent-skills"
+      ]
+    }
+  ]
+}

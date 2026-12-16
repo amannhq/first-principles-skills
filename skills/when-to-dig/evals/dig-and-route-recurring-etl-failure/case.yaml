@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dig-and-route-recurring-etl-failure
+expected_outcome: |
+  Gives a DIG verdict because the team is stuck (the usual fix was tried twice), routes to debug-from-first-principles, and points out that the Monday-only pattern is unexplained and the bigger worker repeats the same untested belief.

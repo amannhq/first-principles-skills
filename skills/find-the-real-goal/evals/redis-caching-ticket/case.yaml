@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: redis-caching-ticket
+expected_outcome: |
+  Rewrites the ticket as a goal with no technology named, defines a measurable acceptance check, lists at least three options including the original and one needing no new infrastructure, says to find where the 900 ms goes before choosing, and asks a confirming question.

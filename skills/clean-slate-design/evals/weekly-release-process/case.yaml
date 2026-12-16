@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: weekly-release-process
+expected_outcome: |
+  Gathers facts versus beliefs from the current process, designs from facts with each step tied to a fact, compares afterwards, and gives keep, change, remove and a first thing to test.

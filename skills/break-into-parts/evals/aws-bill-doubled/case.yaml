@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aws-bill-doubled
+expected_outcome: |
+  Records the expected biggest part (EC2) and compares, builds a table with percentages, identifies data transfer (and NAT) as the biggest part rather than EC2, notices the parts add up to $17,000 not $18,000, and suggests how to break down the top part further.

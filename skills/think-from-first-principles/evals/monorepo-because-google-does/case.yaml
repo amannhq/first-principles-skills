@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: monorepo-because-google-does
+expected_outcome: |
+  Separates the reasons monorepos work for Google and Meta from facts about this 15-person team, identifies the problem the move is meant to solve, offers three different options, and names the unchecked belief that decides it.

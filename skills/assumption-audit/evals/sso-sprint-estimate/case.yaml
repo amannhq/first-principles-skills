@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sso-sprint-estimate
+expected_outcome: |
+  Extracts beliefs including implied ones, flags 'our auth library supports SAML' as unchecked, questions the deadline's origin, treats the 3-day estimate as an assumption, runs the load-bearing belief through the five questions, and lists checks to run first.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: slow-dashboard-rewrite-frontend
+expected_outcome: |
+  Compares the expected cause (frontend framework) with the measured parts, identifies the three sequential stats calls (about 1.35 s) as the biggest part, notes the parts add up to about 1.7 s with the rest unaccounted, and suggests the easy win of running the calls in parallel or merging them before any rewrite.

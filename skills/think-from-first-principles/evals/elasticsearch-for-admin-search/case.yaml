@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: elasticsearch-for-admin-search
+expected_outcome: |
+  Names Elasticsearch as the copied answer and asks whether the reasons it works elsewhere apply here, lists beliefs tagged fact or assumption, gives three genuinely different solutions built from the facts, compares with Elasticsearch only afterwards, and names the belief to test next.

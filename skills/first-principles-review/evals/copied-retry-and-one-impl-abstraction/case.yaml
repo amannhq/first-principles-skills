@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: copied-retry-and-one-impl-abstraction
+expected_outcome: |
+  Flags the retry copied from payments and asks whether its reason holds here: it retries 400s and a non-idempotent POST (risking duplicate invoices); flags the interface with a single implementation as beyond the minimum; cites locations; gives a plain summary; phrases findings as questions where appropriate.

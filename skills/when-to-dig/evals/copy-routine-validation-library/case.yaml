@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: copy-routine-validation-library
+expected_outcome: |
+  Checks the three triggers, finds none apply, gives a COPY verdict, and recommends reusing zod (already in the codebase) without running a long first-principles analysis.

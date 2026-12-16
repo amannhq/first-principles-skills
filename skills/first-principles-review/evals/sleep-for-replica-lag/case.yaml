@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sleep-for-replica-lag
+expected_outcome: |
+  Flags the sleep as an inherited workaround copied from orders/ and an unchecked assumption (replica lag is always under 2 s), notes it adds 2 s to every request, and suggests reading from the primary (read-your-writes) or returning the written data.

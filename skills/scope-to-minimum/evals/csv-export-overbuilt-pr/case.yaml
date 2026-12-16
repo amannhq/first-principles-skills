@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: csv-export-overbuilt-pr
+expected_outcome: |
+  Describes the minimum (a single endpoint streaming CSV), estimates its size, tags XLSX and JSON as unrequested, questions the queue, S3 and email given 12k rows (suggesting measuring the export time), and recommends what to cut.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: postmortem-jargon-summary
+expected_outcome: |
+  Rewrites in plain words, flags that the mechanism of the race and the stale reads is not actually explained, does not invent a specific mechanism as fact, notes 'Remediation: TBD' suggests the cause isn't fully understood, and says how to find out.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rewrite-worker-in-rust
+expected_outcome: |
+  Identifies the load-bearing belief that time is spent in Python code (rather than in native image libraries or I/O), proposes profiling first or porting only the hottest path, sets a threshold, and states a decision rule.

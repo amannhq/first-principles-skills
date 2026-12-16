@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: token-refresh-interceptor-for-new-hire
+expected_outcome: |
+  Explains step by step in plain words, following a concrete request, and in doing so exposes that if the refresh call fails, refreshing stays true and queued requests never resolve or reject.
