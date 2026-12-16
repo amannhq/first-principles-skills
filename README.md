@@ -265,6 +265,7 @@ first-principles-skills/
 ├── .cursor-plugin/plugin.json     Cursor plugin manifest
 ├── .agents/plugins/marketplace.json   Codex marketplace
 ├── gemini-extension.json          Gemini CLI extension
+├── assets/logo.svg                 logo for plugin listings
 ├── shared/
 │   └── facts-in-software.md       the four statuses, and what "checked it yourself" means in code
 ├── scripts/
